@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bookvyo",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "observability": { "enabled": true },
+  // Expires unconfirmed holds and sends the 24 hour and 1 hour reminders.
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bookvyo",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    { "binding": "KV" }
+  ],
+  "vars": {
+    // The public address of your Bookvyo, no trailing slash. Used in emails and calendar sign-in.
+    "PUBLIC_BASE": "https://bookvyo.example.com",
+    "GITHUB_URL": "https://github.com/Danishdude45/bookvyo",
+    // Cloudflare Turnstile site key for the bot check. Leave empty to turn the bot check off.
+    "TURNSTILE_SITEKEY": ""
+  }
+}

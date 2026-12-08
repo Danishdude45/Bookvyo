@@ -1,0 +1,12 @@
+# Required. Any long random string. Encrypts calendar tokens and email keys. Never change it after setup.
+ENC_KEY=
+# Required. Any long random string. You open /setup?token=THIS once to create the owner account.
+SETUP_TOKEN=
+# Optional. Cloudflare Turnstile secret key (pairs with TURNSTILE_SITEKEY in wrangler.jsonc).
+TURNSTILE_SECRET=
+# Optional. Google OAuth client, to connect Google Calendar.
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+# Optional. Microsoft Entra app, to connect Microsoft 365 calendars.
+MS_CLIENT_ID=
+MS_CLIENT_SECRET=
