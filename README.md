@@ -61,10 +61,21 @@ Optional secrets are set the same way: `TURNSTILE_SECRET`, `GOOGLE_CLIENT_ID`, `
 
 A scheduled job runs every 5 minutes. It releases unconfirmed holds and sends the reminders.
 
+## Running it as a paid hosted service
+
+Leave this off for your own use. To charge for workspaces the way bookvyo.com does:
+
+- Set the variable `HOSTED` to `1`. This opens public sign-up at `/signup` with a 14 day trial and adds a Billing tab in Settings. Booking pages pause when a trial ends without a subscription.
+- Set the variable `STRIPE_PRICE` to the ID of a recurring Stripe price.
+- Set the secrets `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`.
+- In Stripe, add a webhook endpoint at `https://YOUR-ADDRESS/api/stripe/webhook` for `checkout.session.completed`, `customer.subscription.updated` and `customer.subscription.deleted`.
+
+Workspaces created before `HOSTED` was turned on stay free.
+
 ## What is in this repo
 
 - `src/worker.js` is the whole app as one built Worker file. The server code is readable. The browser scripts inside it are minified.
-- `migrations/0001_init.sql` is the database schema.
+- `migrations/` holds the database schema.
 - `wrangler.jsonc` declares the database, the KV namespace, the schedule and the settings.
 
 ## Known rough edges for self-hosters
