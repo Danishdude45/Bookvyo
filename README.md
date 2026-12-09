@@ -13,7 +13,7 @@ Bookvyo is a Calendly-style booking page that screens people before they reach y
 
 - **A gate on every link.** Bot check (Cloudflare Turnstile), rate limits, a block list for emails, domains and IPs, and an optional 6-digit email code before a booking is confirmed.
 - **Google and Microsoft 365 calendars.** Reads busy times and adds each booking with a Meet or Teams link.
-- **Teams.** Invite people, each connects their own calendar and sets their own hours. Per meeting type you choose who gets the meeting: balanced round robin or a priority order, and whether guests can pick a person.
+- **Teams.** Invite people, each connects their own calendar and sets their own hours. Per meeting type you choose who gets the meeting: balanced round robin or a priority order, and whether guests can pick a person. Every member also gets a personal link (`/yourname/30min`) that books only them, and only the workspace owner can change the team link. Renamed links forward to the new one.
 - **Workspaces.** Run several companies under one login.
 - **Branding.** Your logo, light or dark booking pages, a custom link preview. The logged-in workspace also has a dark and a light look.
 - **Emails.** Confirmation, then reminders 24 hours and 1 hour before, sent through your own [Resend](https://resend.com) account. Guests cancel or reschedule from one link.
